@@ -1,21 +1,41 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import test from "node:test";
+import assert from "node:assert/strict";
+import { day, firstQualifyingDate, iso, makeTimeline, presence } from "../web/model.mjs";
+
+const base = { permanent: "2023-07-01", trips: [], temporary: [], excluded: [] };
+
+test("counts calendar days, omits the application day, and clips the rolling window", () => {
+  const result = presence(makeTimeline(base), day("2026-07-01"));
+  assert.equal(result.prDays, 1096);
+  assert.equal(iso(result.start), "2021-07-01");
+  assert.equal(iso(presence(makeTimeline(base), day("2028-02-29")).start), "2023-02-28");
+  assert.throws(() => day("2025-02-29"));
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+
+test("counts only full days abroad and de-duplicates overlapping pre-PR status", () => {
+  const trips = [{ start: "2025-07-01", end: "2025-07-15" }, { start: "2025-08-15", end: "2025-08-15" }];
+  const temporary = [{ start: "2023-05-01", end: "2023-06-30" }, { start: "2023-06-25", end: "2023-06-30" }];
+  const result = presence(makeTimeline({ ...base, trips, temporary }), day("2026-07-01"));
+  assert.equal(result.awayDays, 13);
+  assert.equal(result.prePrCredit, 30.5);
+  assert.equal(result.credit, 1113.5);
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
+
+test("finds the projected date while applying planned travel and the pre-PR cap", () => {
+  const temporal = makeTimeline({ ...base, temporary: [{ start: "2019-01-01", end: "2023-06-30" }],
+    trips: [{ start: "2025-05-11", end: "2025-07-20" }] });
+  const proposed = day("2025-05-12");
+  const counts = presence(temporal, proposed);
+  assert.equal(counts.prePrCredit, 365);
+  const first = firstQualifyingDate(temporal, proposed, counts.credit);
+  assert.ok(first > proposed);
+  assert.equal(presence(temporal, first - 1).credit, 1094);
+  assert.equal(presence(temporal, first).credit, 1095);
 });
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
+
+test("rejects overlapping absences and pre-PR status that extends into PR", () => {
+  assert.throws(() => makeTimeline({ ...base, trips: [
+    { start: "2024-03-01", end: "2024-03-10" }, { start: "2024-03-05", end: "2024-03-08" },
+  ] }), /overlap/);
+  assert.throws(() => makeTimeline({ ...base, temporary: [{ start: "2023-06-01", end: "2023-07-02" }] }), /Pre-PR/);
 });
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

@@ -1,16 +1,20 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "presencedays",
+  "title": "Presence Days",
+  "description": "Track trips outside Canada and estimate when you reach 1,095 days for citizenship.",
+  "category": "explorers",
+  "tags": [
+    "citizenship",
+    "IRCC",
+    "travel diary"
+  ],
+  "icon": "history",
+  "url": "/presencedays/",
+  "source": "https://github.com/jsdyer/presencedays",
   "hosting": "project",
   "access": "browser",
   "data_info": {
     "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "detail": "IRCC rules are applied to trips and status dates entered on this device."
   }
 }

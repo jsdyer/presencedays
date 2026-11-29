@@ -72,7 +72,6 @@ class BuildTests(unittest.TestCase):
         self.assertIn('data-tool-id="example"', page)
         self.assertEqual(page.count('data-coolcode-commitments'), 1)
         self.assertIn('src="/assets/tool-metrics.js"', page)
-        self.assertIn("Vancouver\nHalifax\nCharlottetown</textarea>", page)
 
     def test_rejects_invalid_common_page_paths_and_collisions(self):
         directory = self.root / "common-pages"
