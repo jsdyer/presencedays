@@ -112,3 +112,4 @@ get("example").addEventListener("click", () => {
   render();
 });
 get("print").addEventListener("click", () => window.print());
+if (document.body.dataset.workedExample) get("example").click();

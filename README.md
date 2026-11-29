@@ -13,3 +13,5 @@ Entries are held in memory until reload. Printing includes the trip and status d
 ## Expand or customize
 
 Add any number of applicable periods with the form. Review the source and update `web/model.mjs` and the matching tests if IRCC changes its rules. Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v` and `python3 scripts/build.py`. Serve `dist/` with `python3 -m http.server 8000 --directory dist`. GitHub Pages publishes builds from `main` with GitHub Actions as its source.
+
+The offline build publishes the worked example at `/presencedays/citizenship-travel-day-example/`, with the calculation visible in the initial HTML and editable in the browser.

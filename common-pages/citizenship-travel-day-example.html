@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <title>{{TITLE}} · CoolCode</title>
+  <link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">
+  <script type="module" src="{{ASSET_PREFIX}}app.mjs"></script>
+  {{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}" data-worked-example="true">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Calculator source &amp; instructions ↗</a></header>
+  <main id="main">
+    <h1>{{TITLE}}</h1>
+    <p class="intro">{{DESCRIPTION}}</p>
+    {{COMMITMENTS}}
+    <p>Leave Canada on July 1 and return July 15. Those two travel days still count as days in Canada, so the example subtracts <strong>13 full days abroad</strong>. A same-day border trip subtracts <strong>zero days</strong> and belongs in the trip list.</p><p>In the example below, 1,096 days since permanent residence minus 13 days away leaves 1,083 PR days. Adding 30.5 credits from 61 eligible pre-PR days gives <strong>1,113.5 credited days</strong> as of the proposed July 1, 2026 application. Use the official IRCC calculator to verify your own dates.</p><p>Related: <a href="/processinghistory/">check published immigration processing-time history</a>.</p>
+    <p><a href="../">Open the blank calculator</a></p>
+    <section aria-labelledby="setup-title">
+      <h2 id="setup-title">Count days in Canada</h2>
+      <form id="calculator">
+        <div class="panels">
+          <div><label for="pr">Date you became a permanent resident</label><input id="pr" type="date" required></div>
+          <div><label for="application">Proposed application date</label><input id="application" type="date" required></div>
+        </div>
+        <fieldset>
+          <legend>Trips outside Canada</legend>
+          <p>Include day trips and planned travel. Enter the dates you left and returned.</p>
+          <div id="trips"></div><button id="add-trip" type="button">Add trip</button>
+        </fieldset>
+        <fieldset>
+          <legend>Eligible pre-PR status in Canada</legend>
+          <p>Add authorized temporary resident or protected-person periods that IRCC lets you count.</p>
+          <div id="temporary"></div><button id="add-status" type="button">Add status period</button>
+        </fieldset>
+        <fieldset>
+          <legend>Other days IRCC excludes</legend>
+          <p>Enter dates you have confirmed are excluded under IRCC’s rules, such as a period serving a sentence that doesn’t qualify for an exception.</p>
+          <div id="excluded"></div><button id="add-exclusion" type="button">Add excluded period</button>
+        </fieldset>
+        <div class="actions"><button type="submit">Calculate days</button><button type="button" id="example">Load example</button><button type="button" id="clear">Clear dates</button></div>
+      </form>
+      <p id="status" role="status"></p>
+      <div id="summary" aria-live="polite">Enter your dates to see your estimated count.</div>
+      <div class="actions"><button type="button" id="print" disabled>Print travel summary</button></div>
+      <div id="print-summary" class="print-only"></div>
+      <noscript><p>The diary needs JavaScript. The official IRCC calculator is linked below.</p></noscript>
+    </section>
+    <!-- common-use-links -->
+    <aside aria-label="Privacy"><strong>Your dates stay in this tab.</strong> Reloading clears them. Print the summary or save it as a PDF if you want a copy.</aside>
+    <section>
+      <h2>Check your result with IRCC</h2>
+      <p>The estimate uses the five years before the application date and credits eligible pre-PR time at half a day, to a maximum of 365 days. A projection assumes you stay in Canada except for the trips you enter. Verify your dates and any special rules before applying.</p>
+      <p><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/adult-minor/how/physical-presence.html">Official IRCC calculator and instructions</a></p>
+    </section>
+  </main>
+  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+</body>
+</html>
