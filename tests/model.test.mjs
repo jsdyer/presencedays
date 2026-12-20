@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { day, firstQualifyingDate, iso, makeTimeline, presence } from "../web/model.mjs";
+import { day, firstQualifyingDate, iso, makeTimeline, presence, tripDaysInWindow } from "../web/model.mjs";
 
 const base = { permanent: "2023-07-01", trips: [], temporary: [], excluded: [] };
 
@@ -38,4 +38,18 @@ test("rejects overlapping absences and pre-PR status that extends into PR", () =
     { start: "2024-03-01", end: "2024-03-10" }, { start: "2024-03-05", end: "2024-03-08" },
   ] }), /overlap/);
   assert.throws(() => makeTimeline({ ...base, temporary: [{ start: "2023-06-01", end: "2023-07-02" }] }), /Pre-PR/);
+});
+
+test("trip annotations reconcile with the estimate at both window boundaries", () => {
+  const trips = [
+    {start: "2021-06-28", end: "2021-07-02"},
+    {start: "2023-03-04", end: "2023-03-04"},
+    {start: "2025-07-01", end: "2025-07-15"},
+    {start: "2026-06-28", end: "2026-07-04"},
+    {start: "2026-07-04", end: "2026-07-06"},
+  ];
+  const counts = presence(makeTimeline({ ...base, trips }), day("2026-07-01"));
+  const annotations = trips.map(trip => tripDaysInWindow(trip.start, trip.end, counts));
+  assert.deepEqual(annotations, [1, 0, 13, 2, 0]);
+  assert.equal(annotations.reduce((a, b) => a + b), counts.awayDays);
 });

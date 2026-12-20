@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 228" fill="none">
+  <defs>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle fill="#bfd5ef" r="1" cx="2" cy="3"/>
+    </pattern>
+    <path id="pine" d="M0 0L6 -12H3L8 -24H5L12 -40L19 -24H16L21 -12H18L24 0Z"/>
+  </defs>
+  <path fill="url(#dots)" d="M72 58h374v163H72z" opacity=".4"/>
+  <g transform="rotate(9 299 105)">
+    <path d="M198 43h195v146H198z" fill="#badddc" stroke="#f8f0d7" stroke-width="10"/>
+    <path d="M212 61h166m-166 12h166m-166 12h166m-166 12h166m-166 12h166m-166 12h166m-166 12h166m-166 12h166m-166 12h166" stroke="#669d9b"/>
+  </g>
+  <g transform="rotate(-8 235 112)">
+    <path d="M123 32h220v156H123z" fill="#fff5da" stroke="#fff5da" stroke-width="10" stroke-dasharray="1 11" stroke-linecap="round"/>
+    <path d="M130 40h206v140H130z" fill="#ffc05e"/>
+    <circle cx="267" cy="82" r="28" fill="#fff6cb"/>
+    <path d="M130 116l23-25 12 11 33-34 30 30 13-12 33 30 32-38 30 33v61H130Z" fill="#6288a6"/>
+    <path d="M181 86l17-18 20 20-19-9-3 6-5-3zM291 96l15-18 17 19-17-9-3 5-4-2z" fill="#fff5da"/>
+    <path d="M130 98l22 15 46-20 34 26 42-6 62-17v84H130Z" fill="#226169"/>
+    <path d="M165 124h126l45 56H130v-39z" fill="#87d4ca"/>
+    <path d="M145 136h81m12-5h27m-82 20h75m-12 14h54" stroke="#fff2c2" stroke-width="3" stroke-linecap="round"/>
+    <path fill="#102d45" d="M130 118l62 14 25 1-36 7 8 11 43 15 32 14H130zM336 115l-40 6-22 9 62 26z"/>
+    <g fill="#102d45">
+      <use href="#pine" transform="translate(147 137) scale(1.5)"/>
+      <use href="#pine" transform="translate(165 145)"/>
+      <use href="#pine" transform="translate(294 131) scale(.75)"/>
+      <use href="#pine" transform="translate(305 137) scale(1.2)"/>
+    </g>
+    <path d="M279 55l7 4 8-5m-42 8 7 4 7-5" stroke="#102d45" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g stroke="#eb8064" stroke-width="4" transform="rotate(14 350 149)">
+    <circle cx="351" cy="149" r="59"/>
+    <circle cx="351" cy="149" r="49" stroke-dasharray="2 6"/>
+    <path d="M282 140h140m-140 19h140M330 173h42m-42-47h42"/>
+  </g>
+  <path d="M8 192c54 12 111-50 81-70s-49 55 35 42c43-6 111-36 133-74" stroke="#fff5da" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+  <path transform="translate(246 95) rotate(-30)" d="M-6 -9l-19-32h12l34 29 27 1c20 1 19 13 0 14L21 4-15 34h-11L-5 4l-27-1-11 10h-9l6-17-6-19h9l12 12z" fill="#f9f6e9" stroke="#173754" stroke-width="3" stroke-linejoin="round"/>
+</svg>

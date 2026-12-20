@@ -58,3 +58,10 @@ export function firstQualifyingDate(timeline, start, knownCredit) {
   }
   return null;
 }
+
+// Annotate a validated trip with its contribution to the existing awayDays count.
+// Departure, return and proposed application dates are outside the interval.
+export function tripDaysInWindow(departure, back, counts) {
+  return Math.max(0, Math.min(day(back), counts.application) -
+    Math.max(day(departure) + 1, counts.start));
+}
